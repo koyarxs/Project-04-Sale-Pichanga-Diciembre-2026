@@ -1,246 +1,33 @@
 # Project 04 · Sale Pichanga · Diciembre 2026
 
-La entrega Y01–Y04 reúne PostgreSQL 18.6 en Docker con C012–C015, el backend NestJS y el cierre técnico individual de Yerko Andrés.
+Sale Pichanga permite organizar encuentros deportivos, compartir invitaciones y gestionar postulaciones y cupos. Este repositorio contiene PostgreSQL 18.6 en Docker y el backend NestJS Y01–Y04 de Yerko Andrés. La API, el Compose, las migraciones y la documentación se utilizan desde la raíz.
 
-- [Instalación desde cero, proceso y tareas de Jean Paul](entregas/yerko-salepichanga/README.md)
-- [Transferencia técnica](entregas/yerko-salepichanga/docs/entrega-tecnica-jean-paul.md)
-- [Dictamen, pruebas y estado de la entrega](entregas/yerko-salepichanga/docs/cierre-individual-yerko.md)
+## Levantar una copia limpia en Windows
 
-La entrega usa el puerto 55436 y un volumen separado. La integración entre esquemas, la carga real de catálogos, asistencias, reportes, moderación y la validación de HTTPS siguen pendientes. Los secretos y respaldos operativos se conservan fuera de Git.
+Desde la raíz de este repositorio, con Node.js 24, PowerShell 7 y Docker Desktop en modo Linux:
 
-## Proyecto colaborativo Falta Uno
+1. Copiar `.env.example` a `.env`. Configurar tres contraseñas distintas. Para facilitar el uso en URL, se pueden generar con `[Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))` por separado. El puerto PostgreSQL predeterminado es 55436 y solo se publica en loopback.
+2. Ejecutar `docker compose up -d --wait`. En un volumen nuevo PostgreSQL 18.6 instala la base C012, aplica C013, C014 y C015 en orden y aprovisiona los roles. Los catálogos quedan vacíos hasta acordar los datos reales.
+3. Copiar `.env.backend.example` a `.env.backend.local`. Completar `DATABASE_RUNTIME_URL` con una URL PostgreSQL para `comunidad_deportiva_app` y `DATABASE_AUTH_URL` para `salepichanga_auth_gateway`, ambas para `127.0.0.1:55436/salepichanga_db`. Usar las contraseñas correspondientes del paso 1, codificadas para URL si procede. Configurar `AUTH_ORIGIN=http://127.0.0.1:3000` y una clave hexadecimal independiente de 32 bytes en `AUTH_CSRF_KEY`.
+4. Ejecutar `npm ci`, `npm run prisma:generate`, `npm run build` y `npm start`. Verificar `GET http://127.0.0.1:3000/api/v1/health`. Swagger de desarrollo está en `/api/v1/docs`.
+5. Ejecutar `npm test` para pruebas unitarias. El arnés `pwsh -NoProfile -File database/tests/y02_aislado.ps1 -Y04` crea su propio PostgreSQL desechable y verifica migraciones y E2E. Para detener la copia de desarrollo ejecutar `docker compose stop`.
 
-> Proyecto 04 | [Project-04-Sale-Pichanga-Diciembre-2026](https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026)
+Con un volumen ya inicializado, el entrypoint omite los scripts. Un cambio en `.env` requiere rotación explícita para cambiar una contraseña de PostgreSQL. Para recuperar C014 o revertir C015, usar los procedimientos del acta y los SQL de reversión. Conservar los respaldos operativos fuera de Git.
 
-**Project-04-Sale-Pichanga-Diciembre-2026** · Plataforma multideportiva en desarrollo, creada en colaboración en Chile.
+## Entregado
 
-<p align="center">
-  <img src="apps/frontend/public/images/falta-uno-logo-azul.png" width="460" alt="Falta Uno — El deporte nos encuentra" />
-</p>
+- Y01. Arquitectura NestJS, Prisma Database First, Swagger y health.
+- Y02. Registro, login, logout, sesiones, perfiles, cookies, CSRF y seguridad HTTP. C013.
+- Y03. Catálogos, ciclo de encuentros, listado, filtros, invitaciones y auditoría de organizador. C014.
+- Y04. Postulaciones, cupos, idempotencia, concurrencia y auditoría. C015 y respaldo anterior restaurado en aislamiento.
+- H27. Cierre individual con 29 rutas y 47 casos de prueba aprobados en la ronda consolidada. Consultar cobertura, limitaciones y evidencias en el [dictamen](docs/cierre-individual-yerko.md).
 
-Falta Uno busca ayudar a las personas a encontrar compañía para practicar
-deportes y actividades físicas: desde salir a caminar o trotar hasta organizar
-encuentros en equipo. La visión contempla Chile y una futura expansión; el
-producto todavía está en construcción y no está desplegado en producción.
+## Qué debe hacer Jean Paul
 
-## Colaboración y procedencia
+1. **Definir la integración con Falta Uno.** Comparar la API de Angular y el esquema de su monorepo con los contratos de esta entrega. Acordar el esquema y la estrategia de migración. Revisar nombres, rutas, roles, modelo de sesión y diferencias de Prisma antes de mover código o datos. Ensayar la compatibilidad en un volumen independiente.
+2. **Completar las asistencias y el historial resuelto.** Validar encuentro finalizado, inscripción confirmada vigente al inicio y unicidad por inscripción. Integrar el historial en la consulta de postulantes. Separar un perfil sin asistencias resueltas de un historial que todavía no está integrado.
+3. **Completar revisiones, reportes, moderación y auditoría administrativa.** Reutilizar la sesión y CSRF existentes, validar la autorización relativa al recurso y limitar los datos que cada rol puede ver. Verificar F-09 y B-N01 con dos actores, reutilización de conexión, rollback, cascadas y ACL. Aplicar la [lista de comprobaciones](docs/hallazgos-integracion-backend.md).
+4. **Acordar y cargar los catálogos reales.** Confirmar futbolito, comunas del piloto y recintos con fuentes verificables. Verificar la carga en aislamiento antes de usar un volumen compartido. Los fixtures de prueba son sintéticos.
+5. **Integrar el frontend y preparar operación.** Conectar los flujos acordados de autenticación, encuentros y postulaciones. Mantener invitaciones y estado de navegación, validar HTTPS y proxy y acordar recuperación de cuenta, retención y CI. La planificación compartida decide la asignación definitiva de JP01–JP04.
 
-Proyecto trabajado en colaboración por **Yerko Barrera Pantoja
-([koyarxs](https://github.com/koyarxs))** y **Jean Paul
-([jpgomez8](https://github.com/jpgomez8))**.
-
-- Repositorio compartido: [jpgomez8/tefaltaunov2](https://github.com/jpgomez8/tefaltaunov2).
-- Esta copia personal: [koyarxs/Project-04-Sale-Pichanga-Diciembre-2026](https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026).
-- Se conserva el historial del proyecto y la autoría de sus commits.
-- Las contribuciones al repositorio compartido se revisan mediante pull requests.
-  Cada desarrollador ejecuta su propia base de datos; Git comparte código,
-  migraciones y catálogos, no contraseñas ni datos privados locales.
-
-## Stack actual
-
-| Capa | Tecnologías |
-| --- | --- |
-| Frontend | Angular 22, componentes standalone, Signals, Reactive Forms, Tailwind CSS 4 |
-| Backend | NestJS 12, Node.js 24, TypeScript, ESM y API REST |
-| Persistencia | PostgreSQL 18.6 y Prisma ORM 7 |
-| Entorno local | Docker Compose, volumen persistente y usuario de base de datos limitado |
-| Pruebas | Vitest, Supertest y pruebas HTTP contra PostgreSQL real |
-| Revisión visual | Capturas de navegador con Playwright |
-| Colaboración | Git, GitHub, ramas y pull requests |
-
-Ionic/Capacitor para Android e iOS, Nx y PostGIS forman parte de la planificación;
-**aún no están implementados**. Angular y NestJS se ejecutan en el equipo;
-Docker contiene PostgreSQL y la tarea de preparación de la base.
-
-## Estado y entregas
-
-- **Fase 1:** base de datos, migración inicial, catálogos de Chile y entorno Docker.
-  [Resumen](docs/FASE-1.md) · [PR compartido #1](https://github.com/jpgomez8/tefaltaunov2/pull/1).
-- **Fase 2:** Angular y NestJS, conexión real a PostgreSQL, registro, inicio y cierre
-  de sesión, identidad visual y documentación.
-  [Resumen](docs/FASE-2.md) · [PR compartido #2](https://github.com/jpgomez8/tefaltaunov2/pull/2).
-- Última validación local: **34 pruebas aprobadas** (18 unitarias backend,
-  9 de integración HTTP/PostgreSQL y 7 frontend), con ambas compilaciones aprobadas.
-
-El flujo deportivo de encuentros, mapas, verificación por correo y recuperación
-de contraseña sigue pendiente. Consultar [autenticación](docs/auth.md) para el
-alcance y las limitaciones del acceso actual.
-
-## Capturas actuales
-
-### Inicio de sesión
-
-![Inicio de sesión de Falta Uno](docs/capturas/fase-2/login.png)
-
-### Registro
-
-![Registro de Falta Uno](docs/capturas/fase-2/registro.png)
-
-## Preparar esta copia
-
-Requiere Git, Node.js 24 y Docker Desktop con contenedores Linux.
-
-```powershell
-git clone https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026.git
-cd Project-04-Sale-Pichanga-Diciembre-2026
-npm.cmd run docker:up
-npm.cmd --prefix packages/database ci
-npm.cmd --prefix packages/database run backend:env
-npm.cmd --prefix apps/backend ci
-npm.cmd --prefix apps/frontend ci
-```
-
-En una terminal, iniciar la API:
-
-```powershell
-npm.cmd --prefix apps/backend run start:dev
-```
-
-En otra terminal, iniciar la web:
-
-```powershell
-npm.cmd --prefix apps/frontend start
-```
-
-Web: **http://localhost:4200**. API: **http://localhost:3000/health**.
-En macOS/Linux usar `npm` en lugar de `npm.cmd`.
-
-## Detalles de implementación
-
-Proyecto en desarrollo para organizar encuentros y actividades deportivas.
-El prototipo anterior se retiro para iniciar una nueva implementacion.
-`apps/frontend` contiene Angular 22 con Tailwind y `apps/backend` contiene
-NestJS 12 con ESM. El backend se conecta mediante Prisma al PostgreSQL de
-Docker y ofrece `GET /health` para verificar la conexion. Angular consulta ese
-endpoint y muestra el estado de la API y PostgreSQL, con manejo de errores y
-reintento. Incluye registro, inicio y cierre de sesión con persistencia real.
-Los encuentros deportivos siguen pendientes.
-El paquete de base de datos conserva las migraciones, catalogos y permisos.
-Compose prepara PostgreSQL; por ahora Angular y NestJS se ejecutan en el equipo.
-
-Al clonar esta copia, la carpeta toma el nombre del repositorio personal.
-El script `scripts/renombrar-proyecto.ps1` corresponde al renombrado opcional
-de la carpeta de trabajo original del repositorio compartido; no es necesario
-ejecutarlo en una copia recién clonada.
-La marca visible es **Falta Uno**. Los nombres técnicos existentes de bases,
-volúmenes Docker y paquetes compartidos se conservan para mantener los datos.
-
-Rutas web: `/registro`, `/iniciar-sesion` y `/estado` (diagnóstico).
-Consulta [autenticación](docs/auth.md) para conocer el alcance y las pruebas.
-
-Consultar la [estructura del proyecto](docs/ESTRUCTURA.md) antes de empezar
-a implementar las aplicaciones.
-
-La [primera fase](docs/FASE-1.md) detalla el trabajo realizado, las
-verificaciones y los siguientes pasos. La vision del producto esta en la
-[propuesta](docs/propuesta/Propuesta_plataforma_multideportiva_Chile.md) y la
-[especificacion funcional](docs/propuesta/Especificacion_completa_plataforma_multideportiva_Chile.md).
-
-La [segunda fase](docs/FASE-2.md) documenta Angular, NestJS, autenticación real,
-validaciones y capturas actuales del login y registro de **Falta Uno**.
-
-## Levantar la base con Docker
-
-Requisitos: Git, Node.js 24 y Docker Desktop con el motor funcionando en modo
-contenedores Linux (incluye Docker Compose). En Windows usar `npm.cmd` en
-PowerShell. En macOS/Linux usar `npm`.
-
-Desde la raiz del repositorio:
-
-```powershell
-npm.cmd run docker:up
-```
-
-La primera ejecucion:
-
-1. Genera `.env.docker` con dos contrasenas aleatorias independientes.
-2. Descarga PostgreSQL 18.6 y crea un volumen persistente.
-3. Espera a que PostgreSQL este listo.
-4. Construye la herramienta Node y aplica las migraciones desde cero.
-5. Carga Chile, 16 regiones, 346 comunas y 40 actividades.
-6. Crea el usuario limitado, configura sus permisos y su contrasena inicial.
-7. Verifica 20 tablas del sistema, 5 funciones, 24 triggers, 78 CHECK y la
-   conexion real con el usuario de la aplicacion.
-
-Se puede repetir el comando. Conserva las credenciales y el volumen, omite
-migraciones aplicadas y no duplica catalogos. Las contrasenas solo se asignan
-al crear el entorno; editarlas en `.env.docker` no cambia automaticamente
-usuarios de un volumen ya inicializado. Si hay un error, el comando termina
-con codigo distinto de cero; los pasos completados pueden reintentarse.
-
-La base Docker usa **127.0.0.1:5434**. PostgreSQL instalado directamente en
-Windows sigue en **127.0.0.1:5432**; son servidores independientes y no se
-copian los datos operativos de uno al otro. Los `.env` existentes del paquete
-no se modifican. Si el puerto 5434 esta ocupado, ajustar `DOCKER_DB_PORT` en
-`.env.docker` antes de levantar el servicio.
-
-## Comandos habituales
-
-Ejecutar desde la raiz:
-
-```powershell
-npm.cmd run docker:status
-npm.cmd run docker:logs
-npm.cmd run docker:setup
-npm.cmd run docker:down
-```
-
-`docker:setup` reaplica la preparacion y verifica la base existente.
-`docker:down` detiene los servicios y conserva el volumen. No se incluye un
-comando de borrado de volumen. Docker Desktop mostrara el proyecto
-`comunidad-deportiva`; `db-setup` es una tarea temporal y termina al completar
-su trabajo. Solo PostgreSQL queda funcionando.
-
-## Ver la base Docker en pgAdmin
-
-Registrar un servidor nuevo, por ejemplo `Comunidad Deportiva Docker`:
-
-| Campo | Valor |
-| --- | --- |
-| Host | 127.0.0.1 |
-| Puerto | 5434 (o el DOCKER_DB_PORT elegido) |
-| Maintenance database | comunidad_deportiva_dev |
-| Username de administracion | postgres |
-| Password de administracion | Valor local de DOCKER_POSTGRES_PASSWORD en .env.docker |
-| Username de la aplicacion | comunidad_deportiva_app |
-| Password de la aplicacion | Valor local de DOCKER_APP_PASSWORD en .env.docker |
-
-No compartir el archivo de credenciales. Si mas adelante conectas una API
-ejecutada en el equipo, utilizara `127.0.0.1:5434` y el usuario limitado.
-Dentro de la red de Compose el host es `postgres` y el puerto es `5432`.
-
-## Backend conectado a Docker
-
-Seguir el [README del backend](apps/backend/README.md) para instalar sus
-dependencias y generar la configuracion local con el usuario limitado.
-El endpoint `http://localhost:3000/health` comprueba la conexion real a la base.
-El frontend se ejecuta por separado desde `apps/frontend` con `npm.cmd start`.
-Su [README](apps/frontend/README.md) explica la direccion de API por entorno.
-
-## Desarrollo sin Docker
-
-Consultar [packages/database/README.md](packages/database/README.md) para
-usar PostgreSQL instalado localmente, cargar datos y reproducir permisos.
-Se incluyen `.env.example` y `.env.migrations.example` como plantillas sin
-credenciales reales. En una instalacion nueva ejecutar `npm.cmd ci` desde
-`packages/database` para instalar sus dependencias.
-
-## Git
-
-Versionar `compose.yaml`, los Dockerfile, los scripts, las migraciones,
-los catalogos JSON, las plantillas `.example` y los archivos package-lock.
-Los archivos `.env`, `.env.migrations`, `.env.docker`, dependencias,
-credenciales y respaldos `.backup`/`.dump` estan excluidos de Git.
-Cada colaborador genera sus propias credenciales y su propio volumen.
-Trabajar en ramas por tarea y abrir un pull request hacia `main` para revisar
-los cambios antes de integrarlos. La primera fase esta en
-`feat/fase-1-base-datos-docker` y la segunda fase compartida está en
-`feat/fase-2-falta-uno-autenticacion`. El código anterior sigue disponible en el
-historial de Git.
-
-## Referencias de infraestructura
-
-- [Imagen oficial de PostgreSQL](https://hub.docker.com/_/postgres): en
-  PostgreSQL 18 el volumen se monta en `/var/lib/postgresql`.
-- [Orden de arranque de Compose](https://docs.docker.com/compose/how-tos/startup-order/):
-  la preparacion depende del healthcheck de PostgreSQL.
+Consultar la [transferencia técnica](docs/entrega-tecnica-jean-paul.md), la [matriz del piloto](docs/y04-postulaciones.md) y el [inventario de pruebas](docs/inventario-pruebas-backend.md). Las actas describen la verificación de Y01–Y04 y el despliegue local de C015. Este repositorio no contiene los volúmenes, los respaldos operativos ni sus credenciales.
