@@ -1,8 +1,18 @@
-# Falta Uno
+# Project 04 · Sale Pichanga · Diciembre 2026
 
-> Proyecto 04 | [Project-04-Sistema-Deporte-Octubre-2026](https://github.com/koyarxs/Project-04-Sistema-Deporte-Octubre-2026)
+La entrega Y01–Y04 reúne PostgreSQL 18.6 en Docker con C012–C015, el backend NestJS y el cierre técnico individual de Yerko Andrés.
 
-**Project-04-Sistema-Deporte-Octubre-2026** · Plataforma multideportiva en desarrollo, creada en colaboración en Chile.
+- [Instalación desde cero, proceso y tareas de Jean Paul](entregas/yerko-salepichanga/README.md)
+- [Transferencia técnica](entregas/yerko-salepichanga/docs/entrega-tecnica-jean-paul.md)
+- [Dictamen, pruebas y estado de la entrega](entregas/yerko-salepichanga/docs/cierre-individual-yerko.md)
+
+La entrega usa el puerto 55436 y un volumen separado. La integración entre esquemas, la carga real de catálogos, asistencias, reportes, moderación y la validación de HTTPS siguen pendientes. Los secretos y respaldos operativos se conservan fuera de Git.
+
+## Proyecto colaborativo Falta Uno
+
+> Proyecto 04 | [Project-04-Sale-Pichanga-Diciembre-2026](https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026)
+
+**Project-04-Sale-Pichanga-Diciembre-2026** · Plataforma multideportiva en desarrollo, creada en colaboración en Chile.
 
 <p align="center">
   <img src="apps/frontend/public/images/falta-uno-logo-azul.png" width="460" alt="Falta Uno — El deporte nos encuentra" />
@@ -20,7 +30,7 @@ Proyecto trabajado en colaboración por **Yerko Barrera Pantoja
 ([jpgomez8](https://github.com/jpgomez8))**.
 
 - Repositorio compartido: [jpgomez8/tefaltaunov2](https://github.com/jpgomez8/tefaltaunov2).
-- Esta copia personal: [koyarxs/Project-04-Sistema-Deporte-Octubre-2026](https://github.com/koyarxs/Project-04-Sistema-Deporte-Octubre-2026).
+- Esta copia personal: [koyarxs/Project-04-Sale-Pichanga-Diciembre-2026](https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026).
 - Se conserva el historial del proyecto y la autoría de sus commits.
 - Las contribuciones al repositorio compartido se revisan mediante pull requests.
   Cada desarrollador ejecuta su propia base de datos; Git comparte código,
@@ -71,8 +81,8 @@ alcance y las limitaciones del acceso actual.
 Requiere Git, Node.js 24 y Docker Desktop con contenedores Linux.
 
 ```powershell
-git clone https://github.com/koyarxs/Project-04-Sistema-Deporte-Octubre-2026.git
-cd Project-04-Sistema-Deporte-Octubre-2026
+git clone https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026.git
+cd Project-04-Sale-Pichanga-Diciembre-2026
 npm.cmd run docker:up
 npm.cmd --prefix packages/database ci
 npm.cmd --prefix packages/database run backend:env
