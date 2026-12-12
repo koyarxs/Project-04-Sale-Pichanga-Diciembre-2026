@@ -10,7 +10,7 @@ La entrega usa el puerto 55436 y un volumen separado. La integración entre esqu
 
 ## Proyecto colaborativo Falta Uno
 
-> Proyecto 04 | [Project-04-Sale-Pichanga-Diciembre-2026](https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026)
+> Proyecto 04 | [Project-04-Sale-Pichanga-Diciembre-2026](https://github.com/koyarxs/Project-04-Sistema-Deporte-Octubre-2026)
 
 **Project-04-Sale-Pichanga-Diciembre-2026** · Plataforma multideportiva en desarrollo, creada en colaboración en Chile.
 
@@ -30,7 +30,7 @@ Proyecto trabajado en colaboración por **Yerko Barrera Pantoja
 ([jpgomez8](https://github.com/jpgomez8))**.
 
 - Repositorio compartido: [jpgomez8/tefaltaunov2](https://github.com/jpgomez8/tefaltaunov2).
-- Esta copia personal: [koyarxs/Project-04-Sale-Pichanga-Diciembre-2026](https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026).
+- Esta copia personal: [koyarxs/Project-04-Sale-Pichanga-Diciembre-2026](https://github.com/koyarxs/Project-04-Sistema-Deporte-Octubre-2026).
 - Se conserva el historial del proyecto y la autoría de sus commits.
 - Las contribuciones al repositorio compartido se revisan mediante pull requests.
   Cada desarrollador ejecuta su propia base de datos; Git comparte código,
@@ -81,7 +81,7 @@ alcance y las limitaciones del acceso actual.
 Requiere Git, Node.js 24 y Docker Desktop con contenedores Linux.
 
 ```powershell
-git clone https://github.com/koyarxs/Project-04-Sale-Pichanga-Diciembre-2026.git
+git clone https://github.com/koyarxs/Project-04-Sistema-Deporte-Octubre-2026.git
 cd Project-04-Sale-Pichanga-Diciembre-2026
 npm.cmd run docker:up
 npm.cmd --prefix packages/database ci
